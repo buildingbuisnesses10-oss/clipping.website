@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CleanCut – Background Removal & Retouching</title>
+  <meta name="description" content="Professional background removal (clipping path), image masking, and product retouching. Fast turnaround and bulk discounts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,.6); }
+    .shadow-soft { box-shadow: 0 10px 30px rgba(0,0,0,.06); }
+    /* Before/after slider */
+    .ba { position: relative; overflow: hidden; border-radius: 1rem; }
+    .ba img { display: block; width: 100%; height: auto; }
+    .ba .after { position: absolute; inset: 0; overflow: hidden; }
+    .ba .after img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ba .handle { position: absolute; top: 0; bottom: 0; width: 4px; background: white; box-shadow: 0 0 0 2px rgba(0,0,0,.2); left: 50%; cursor: ew-resize; }
+    .ba .knob { position: absolute; top: 50%; left: -12px; width: 28px; height: 28px; margin-top: -14px; border-radius: 9999px; background: white; box-shadow: 0 10px 20px rgba(0,0,0,.15); display: grid; place-items: center; font-weight: 700; font-family: ui-sans-serif,system-ui; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-white text-slate-800" style="font-family:Inter,system-ui,sans-serif;">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="font-extrabold text-xl tracking-tight">Clean<span class="text-indigo-600">Cut</span></a>
+      <nav class="hidden md:flex gap-6 text-sm font-medium">
+        <a href="#services" class="hover:text-indigo-600">Services</a>
+        <a href="#pricing" class="hover:text-indigo-600">Pricing</a>
+        <a href="#samples" class="hover:text-indigo-600">Samples</a>
+        <a href="#upload" class="hover:text-indigo-600">Upload</a>
+        <a href="#faq" class="hover:text-indigo-600">FAQ</a>
+        <a href="#contact" class="hover:text-indigo-600">Contact</a>
+      </nav>
+      <a href="#upload" class="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 text-white px-4 py-2 text-sm font-semibold shadow-soft hover:bg-indigo-500">Start an Order</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative">
+    <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Clean, clickable photos for <span class="text-indigo-600">e‑commerce</span> & brands</h1>
+        <p class="mt-4 text-slate-600 text-lg">We remove backgrounds, mask hair & fine edges, and retouch products so your listings convert better. Bulk discounts. 12–24h turnaround.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#upload" class="rounded-2xl bg-indigo-600 text-white px-5 py-3 font-semibold shadow-soft hover:bg-indigo-500">Upload Images</a>
+          <a href="#pricing" class="rounded-2xl bg-white border border-slate-200 px-5 py-3 font-semibold hover:border-slate-300">See Pricing</a>
+        </div>
+        <div class="mt-6 flex items-center gap-4 text-sm text-slate-600">
+          <div class="flex -space-x-2">
+            <img class="w-8 h-8 rounded-full border-2 border-white" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=1000&auto=format&fit=crop" alt="avatar"/>
+            <img class="w-8 h-8 rounded-full border-2 border-white" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1000&auto=format&fit=crop" alt="avatar"/>
+            <img class="w-8 h-8 rounded-full border-2 border-white" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1000&auto=format&fit=crop" alt="avatar"/>
+          </div>
+          <span>Trusted by 500+ sellers & studios</span>
+        </div>
+      </div>
+      <div class="ba shadow-soft">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1600&auto=format&fit=crop" alt="Before"/>
+        <div class="after" id="afterWrap">
+          <img id="afterImg" src="https://images.unsplash.com/photo-1560347876-aeef00ee58a1?q=80&w=1600&auto=format&fit=crop" alt="After"/>
+        </div>
+        <div class="handle" id="baHandle"><div class="knob">↔</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-16 bg-white border-t border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-extrabold">What we do</h2>
+      <p class="mt-2 text-slate-600">From quick background removal to pixel-perfect masking and natural shadows.</p>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <h3 class="font-bold">Background Removal</h3>
+          <p class="mt-2 text-sm text-slate-600">White/transparent background, clipping path, export PNG/JPG/WebP.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <h3 class="font-bold">Advanced Masking</h3>
+          <p class="mt-2 text-sm text-slate-600">Hair/fur, complex edges, multi-object composites.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <h3 class="font-bold">Retouch & Color</h3>
+          <p class="mt-2 text-sm text-slate-600">Dust cleanup, reflections, color consistency across SKUs.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <h3 class="font-bold">Shadows & Mockups</h3>
+          <p class="mt-2 text-sm text-slate-600">Natural/drop shadows, ghost mannequin, simple composites.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-extrabold">Simple pricing</h2>
+      <p class="mt-2 text-slate-600">Pay per image or save with monthly bundles. 24h standard turnaround. Rush available.</p>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl border border-slate-200 bg-white shadow-soft">
+          <h3 class="text-lg font-bold">Basic</h3>
+          <p class="text-4xl font-extrabold mt-2">$1<span class="text-base font-semibold text-slate-500">/image</span></p>
+          <ul class="mt-4 space-y-2 text-sm text-slate-600">
+            <li>Simple objects</li>
+            <li>White or transparent background</li>
+            <li>Max 12MP</li>
+          </ul>
+          <a href="#upload" class="mt-6 inline-block rounded-2xl bg-indigo-600 text-white px-4 py-2 font-semibold">Get Started</a>
+        </div>
+        <div class="p-6 rounded-2xl border-2 border-indigo-600 bg-white shadow-soft">
+          <h3 class="text-lg font-bold">Pro</h3>
+          <p class="text-4xl font-extrabold mt-2">$2.50<span class="text-base font-semibold text-slate-500">/image</span></p>
+          <ul class="mt-4 space-y-2 text-sm text-slate-600">
+            <li>Complex edges & masking</li>
+            <li>Natural/drop shadows</li>
+            <li>Up to 24MP</li>
+          </ul>
+          <a href="#upload" class="mt-6 inline-block rounded-2xl bg-indigo-600 text-white px-4 py-2 font-semibold">Choose Pro</a>
+        </div>
+        <div class="p-6 rounded-2xl border border-slate-200 bg-white shadow-soft">
+          <h3 class="text-lg font-bold">Studio (Bundle)</h3>
+          <p class="text-4xl font-extrabold mt-2">$99<span class="text-base font-semibold text-slate-500">/mo</span></p>
+          <ul class="mt-4 space-y-2 text-sm text-slate-600">
+            <li>Up to 120 images/mo</li>
+            <li>Priority turnaround</li>
+            <li>Shared brand guidelines</li>
+          </ul>
+          <a href="#contact" class="mt-6 inline-block rounded-2xl bg-slate-900 text-white px-4 py-2 font-semibold">Talk to Sales</a>
+        </div>
+      </div>
+      <p class="mt-4 text-xs text-slate-500">* Bulk orders 500+ images: contact for a custom quote. Rush (+50%).</p>
+    </div>
+  </section>
+
+  <!-- Samples -->
+  <section id="samples" class="py-16 bg-white border-t border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-extrabold">Before & After</h2>
+      <p class="mt-2 text-slate-600">Hover and drag the handle to compare.</p>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <!-- Sample card template duplicated -->
+        <div class="ba shadow-soft">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1600&auto=format&fit=crop" alt="Before sample"/>
+          <div class="after"><img src="https://images.unsplash.com/photo-1555617981-dac3880eac6b?q=80&w=1600&auto=format&fit=crop" alt="After sample"/></div>
+          <div class="handle"><div class="knob">↔</div></div>
+        </div>
+        <div class="ba shadow-soft">
+          <img src="https://images.unsplash.com/photo-1528701800489-20be3c2ea1c9?q=80&w=1600&auto=format&fit=crop" alt="Before sample"/>
+          <div class="after"><img src="https://images.unsplash.com/photo-1552334608-4f1223c33a51?q=80&w=1600&auto=format&fit=crop" alt="After sample"/></div>
+          <div class="handle"><div class="knob">↔</div></div>
+        </div>
+        <div class="ba shadow-soft">
+          <img src="https://images.unsplash.com/photo-1560343090-f0409e92791a?q=80&w=1600&auto=format&fit=crop" alt="Before sample"/>
+          <div class="after"><img src="https://images.unsplash.com/photo-1560347876-aeef00ee58a1?q=80&w=1600&auto=format&fit=crop" alt="After sample"/></div>
+          <div class="handle"><div class="knob">↔</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upload -->
+  <section id="upload" class="py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-extrabold">Upload images</h2>
+      <p class="mt-2 text-slate-600">Drag & drop or click to select. We'll email the finished files or you can download from your dashboard.</p>
+
+      <div class="mt-6 grid lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 p-6 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50" id="dropzone">
+          <input id="fileInput" type="file" accept="image/*" multiple class="hidden" />
+          <div class="text-center py-10 cursor-pointer" id="pickFiles">
+            <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <p class="mt-3 font-semibold">Drop files here or click to upload</p>
+            <p class="text-sm text-slate-500">PNG, JPG up to 25MB each</p>
+          </div>
+          <div id="preview" class="mt-6 grid grid-cols-2 md:grid-cols-3 gap-4"></div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-soft">
+          <h3 class="font-bold">Order details</h3>
+          <label class="block mt-3 text-sm">Service</label>
+          <select id="service" class="mt-1 w-full rounded-xl border-slate-300">
+            <option>Background Removal</option>
+            <option>Advanced Masking</option>
+            <option>Retouch + Color</option>
+          </select>
+          <label class="block mt-3 text-sm">Output</label>
+          <select id="output" class="mt-1 w-full rounded-xl border-slate-300">
+            <option>Transparent PNG</option>
+            <option>White JPG</option>
+            <option>WebP</option>
+          </select>
+          <label class="block mt-3 text-sm">Notes</label>
+          <textarea id="notes" rows="4" class="mt-1 w-full rounded-xl border-slate-300" placeholder="e.g., keep natural shadow, crop square, 2000px"></textarea>
+          <div class="mt-4 text-sm text-slate-600">Estimated total: <span id="total" class="font-bold">$0.00</span></div>
+          <button id="checkout" class="mt-4 w-full rounded-2xl bg-indigo-600 text-white px-4 py-2 font-semibold">Checkout</button>
+          <p class="mt-2 text-xs text-slate-500">(Demo) Replace with Stripe/PayPal. Files are not uploaded to a server in this demo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-16 bg-white border-t border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-extrabold">FAQ</h2>
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <details class="p-5 rounded-2xl border border-slate-200 bg-white">
+          <summary class="font-semibold cursor-pointer">How fast is turnaround?</summary>
+          <p class="mt-2 text-sm text-slate-600">Standard is 12–24 hours for < 100 images. Rush available (+50%).</p>
+        </details>
+        <details class="p-5 rounded-2xl border border-slate-200 bg-white">
+          <summary class="font-semibold cursor-pointer">What formats do you deliver?</summary>
+          <p class="mt-2 text-sm text-slate-600">PNG (transparent), JPG (white), or WebP. We can also deliver layered PSD on request.</p>
+        </details>
+        <details class="p-5 rounded-2xl border border-slate-200 bg-white">
+          <summary class="font-semibold cursor-pointer">Do you handle bulk?</summary>
+          <p class="mt-2 text-sm text-slate-600">Yes—send 500+ images and we’ll quote a custom per‑image rate.</p>
+        </details>
+        <details class="p-5 rounded-2xl border border-slate-200 bg-white">
+          <summary class="font-semibold cursor-pointer">Can you follow my brand guide?</summary>
+          <p class="mt-2 text-sm text-slate-600">Absolutely. We’ll save crop, canvas, and color specs to your account for future orders.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-extrabold">Get a custom quote</h2>
+      <form class="mt-6 grid md:grid-cols-2 gap-6" onsubmit="event.preventDefault(); alert('Thanks! We\'ll reply within a few hours.');">
+        <input required placeholder="Your name" class="rounded-2xl border-slate-300 px-4 py-3"/>
+        <input required type="email" placeholder="Email" class="rounded-2xl border-slate-300 px-4 py-3"/>
+        <input placeholder="Company / Store URL" class="rounded-2xl border-slate-300 px-4 py-3 md:col-span-2"/>
+        <textarea rows="5" placeholder="Project details (how many images, example links, deadlines)" class="rounded-2xl border-slate-300 px-4 py-3 md:col-span-2"></textarea>
+        <button class="rounded-2xl bg-slate-900 text-white px-6 py-3 font-semibold w-max">Request Quote</button>
+      </form>
+      <p class="mt-3 text-sm text-slate-600">Or email: <a class="text-indigo-600" href="mailto:hello@cleancut.example">hello@cleancut.example</a></p>
+    </div>
+  </section>
+
+  <footer class="py-10 border-t border-slate-100 text-center text-sm text-slate-500">
+    <p>© <span id="year"></span> CleanCut — Background Removal & Retouching</p>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Before/After slider behavior
+    function initBA(container){
+      const after = container.querySelector('.after');
+      const handle = container.querySelector('.handle');
+      let w = container.clientWidth;
+      let pct = 50;
+      function setX(x){
+        x = Math.max(0, Math.min(w, x));
+        pct = (x / w) * 100;
+        after.style.clipPath = `inset(0 ${100-pct}% 0 0)`;
+        handle.style.left = pct + '%';
+      }
+      setX(w/2);
+      const onMove = (e) => {
+        const rect = container.getBoundingClientRect();
+        const x = (e.touches? e.touches[0].clientX : e.clientX) - rect.left;
+        setX(x);
+      }
+      container.addEventListener('mousemove', onMove);
+      container.addEventListener('touchmove', onMove, {passive: true});
+    }
+    document.querySelectorAll('.ba').forEach(initBA);
+
+    // Upload preview + simple estimator
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const pick = document.getElementById('pickFiles');
+    const preview = document.getElementById('preview');
+    const total = document.getElementById('total');
+
+    const estimate = () => {
+      const files = preview.querySelectorAll('img').length;
+      // Simple demo pricing: first 20 images at $1.50, then $1.00
+      let price = 0;
+      for(let i=1;i<=files;i++) price += i<=20 ? 1.5 : 1.0;
+      total.textContent = `$${price.toFixed(2)}`;
+    }
+
+    const addFiles = (files) => {
+      [...files].forEach(f => {
+        if(!f.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.alt = f.name;
+          img.className = 'w-full h-32 object-cover rounded-xl border border-slate-200';
+          preview.appendChild(img);
+          estimate();
+        }
+        reader.readAsDataURL(f);
+      });
+    }
+
+    pick.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => addFiles(e.target.files));
+
+    ['dragenter','dragover'].forEach(evt => dropzone.addEventListener(evt, (e)=>{ e.preventDefault(); dropzone.classList.add('ring-2','ring-indigo-500'); }));
+    ;['dragleave','drop'].forEach(evt => dropzone.addEventListener(evt, (e)=>{ e.preventDefault(); dropzone.classList.remove('ring-2','ring-indigo-500'); }));
+    dropzone.addEventListener('drop', (e)=> addFiles(e.dataTransfer.files));
+
+    // Demo checkout
+    document.getElementById('checkout').addEventListener('click', ()=>{
+      alert('Demo checkout. Integrate Stripe or PayPal here.');
+    });
+  </script>
+</body>
+</html>
